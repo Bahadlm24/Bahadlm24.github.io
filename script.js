@@ -95,7 +95,17 @@
   document.getElementById("yearsStat").textContent = (y - 2019) + "+";
 
   // Scroll reveal
-  var rev = document.querySelectorAll(".reveal");
+  document.querySelectorAll(".stagger").forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty("--i", i); });
+  });
+  var bar = document.getElementById("progressBar");
+  function progress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0).toFixed(4) + ")";
+  }
+  window.addEventListener("scroll", progress, { passive: true }); progress();
+
+  var rev = document.querySelectorAll(".reveal, .stagger, .reveal-h");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -114,4 +124,70 @@
     });
     c.addEventListener("pointerleave", function () { c.style.transform = ""; });
   });
+
+  // Typed role line (follows the active language)
+  var ROLES = {
+    tr: ["CRM Geliştirici", ".NET & C# Geliştirici", "Dynamics 365 Uzmanı", "SQL & Raporlama", "Entegrasyon Mimarı"],
+    en: ["CRM Developer", ".NET & C# Developer", "Dynamics 365 Specialist", "SQL & Reporting", "Integration Builder"]
+  };
+  var roleEl = document.getElementById("role");
+  if (roleEl) {
+    var ri = 0, ci = 0, del = false;
+    if (still) { roleEl.textContent = ROLES[lang][0]; }
+    else (function type() {
+      var list = ROLES[lang] || ROLES.tr, word = list[ri % list.length];
+      if (!del) { ci++; if (ci >= word.length) { del = true; roleEl.textContent = word; return setTimeout(type, 1600); } }
+      else { ci--; if (ci <= 0) { del = false; ri++; } }
+      roleEl.textContent = word.slice(0, ci);
+      setTimeout(type, del ? 35 : 70);
+    })();
+    langBtn.addEventListener("click", function () { if (still) roleEl.textContent = ROLES[lang][0]; });
+  }
+
+  // Count-up stats
+  var counters = document.querySelectorAll("[data-count]");
+  function countUp(el) {
+    var end = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "", t0 = null;
+    if (still) { el.textContent = end + suf; return; }
+    (function step(ts) {
+      if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(end * e) + suf; if (p < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  document.getElementById("yearsStat").setAttribute("data-count", String(y - 2019));
+  setTimeout(function () { counters.forEach(countUp); }, 900);
+
+  // Cursor glow (fine pointers only)
+  if (fine && !still) {
+    var glow = document.querySelector(".cursor-glow"), gx = -999, gy = -999, cx = gx, cy = gy, raf = 0;
+    window.addEventListener("pointermove", function (e) {
+      gx = e.clientX; gy = e.clientY; document.body.classList.add("has-cursor");
+      if (!raf) raf = requestAnimationFrame(function mv() {
+        cx += (gx - cx) * 0.18; cy += (gy - cy) * 0.18;
+        glow.style.setProperty("--cx", cx + "px"); glow.style.setProperty("--cy", cy + "px");
+        raf = (Math.abs(gx - cx) + Math.abs(gy - cy) > 0.5) ? requestAnimationFrame(mv) : 0;
+      });
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { document.body.classList.remove("has-cursor"); });
+
+    // Magnetic buttons
+    document.querySelectorAll(".btn").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.18) + "px," + ((e.clientY - r.top - r.height / 2) * 0.28) + "px)";
+      });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+
+  // Scroll-linked timeline line + active item
+  var tl = document.querySelector(".timeline"), tlItems = tl ? tl.querySelectorAll(":scope > li") : [];
+  function timeline() {
+    if (!tl) return;
+    var r = tl.getBoundingClientRect(), mid = window.innerHeight * 0.6;
+    var p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+    tl.style.setProperty("--tl", p.toFixed(4));
+    tlItems.forEach(function (li) { var lr = li.getBoundingClientRect(); li.classList.toggle("active", lr.top < mid && lr.bottom > mid - 40); });
+  }
+  window.addEventListener("scroll", timeline, { passive: true }); timeline();
 })();

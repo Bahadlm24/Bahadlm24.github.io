@@ -164,3 +164,96 @@ h1 .grad{background:linear-gradient(100deg,var(--accent) 10%,var(--accent-2) 60%
 .reveal.in{opacity:1;transform:none}
 .no-js .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}h1 .grad{animation:none}.scroll-hint span{animation:none}}
+
+/* ===== Page-wide 3D story ===== */
+#bg3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:none}
+.hero-glow{position:fixed}
+main,.footer{position:relative;z-index:1}
+.nav{z-index:20}
+.hero{overflow:visible}
+.section.alt{background:linear-gradient(180deg,color-mix(in srgb,var(--bg-alt) 55%,transparent),transparent)}
+.prose,.timeline>li>div:last-child{text-shadow:0 1px 12px var(--bg)}
+.timeline>li>div:last-child{background:color-mix(in srgb,var(--bg) 55%,transparent);border-radius:12px;padding:2px 10px 8px;margin:-2px -10px 0}
+.skill-grid>div{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-line);border-radius:14px;padding:16px 18px}
+.edu li{background:var(--glass);backdrop-filter:blur(10px)}
+
+/* final scene: contact sits inside the re-assembled sphere */
+#contact{min-height:92vh;display:flex;align-items:center}
+#contact .wrap{width:100%}
+#contact .contact{padding:40px 20px;border-radius:24px;max-width:640px;margin:0 auto;background:color-mix(in srgb,var(--bg) 45%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--glass-line)}
+
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;pointer-events:none}
+.progress span{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+/* staggered children */
+.stagger>*{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+.stagger.in>*{opacity:1;transform:none}
+.timeline.stagger>li{transform:translateX(-24px)}
+.timeline.stagger.in>li{transform:none}
+.timeline.stagger{border-left-color:transparent;background:linear-gradient(var(--accent),var(--accent-2)) left top/2px 0 no-repeat;transition:background-size 1.6s ease}
+.timeline.stagger.in{background-size:2px 100%}
+.cards.stagger.in>.card:hover{transform:translateY(-2px)}
+
+/* headings: slide + accent bar grows */
+.reveal-h{opacity:0;transform:translateX(-18px);transition:opacity .6s ease,transform .6s ease}
+.reveal-h::before{transform:scaleY(0);transform-origin:top;transition:transform .6s .2s ease}
+.reveal-h.in{opacity:1;transform:none}
+.reveal-h.in::before{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .stagger>*,.reveal-h{opacity:1!important;transform:none!important;transition:none}
+  .reveal-h::before{transform:none}
+  .timeline.stagger{background-size:2px 100%}
+}
+
+/* ===== v3: kinetic type, marquee, cursor glow, scroll-linked timeline ===== */
+h1{font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.04em}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .line-in{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .line:nth-child(2) .line-in{animation-delay:.15s,0s}
+h1 .line-in.grad{animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) forwards,shine 8s linear infinite}
+@keyframes rise{to{transform:none}}
+.hero-text .who,.hero-text .eyebrow,.hero-text .lead,.hero-text .roles,.hero-text .cta,.hero-text .stats,.hero-text .social{opacity:0;transform:translateY(16px);animation:fadeup .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-text .who{animation-delay:.05s}.hero-text .eyebrow{animation-delay:.1s}.hero-text .roles{animation-delay:.45s}
+.hero-text .lead{animation-delay:.55s}.hero-text .cta{animation-delay:.65s}.hero-text .stats{animation-delay:.75s}.hero-text .social{animation-delay:.85s}
+.hero-text{opacity:1!important;transform:none!important}
+@keyframes fadeup{to{opacity:1;transform:none}}
+.roles{margin:-4px 0 18px;font-size:clamp(.95rem,2vw,1.1rem);color:var(--text);min-height:1.6em}
+.roles .prompt{color:var(--accent)}
+.caret{display:inline-block;width:.55em;height:1.1em;margin-left:3px;vertical-align:-.18em;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.kicker{margin:0 0 6px;color:var(--accent);font-size:.8rem;letter-spacing:.12em}
+.kicker span{color:var(--muted)}
+.kicker::before{display:none}
+.section .kicker{padding-left:0}
+
+.marquee{position:relative;z-index:1;display:flex;overflow:hidden;gap:0;border-block:1px solid var(--glass-line);background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(8px);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee .track{display:flex;flex-shrink:0;align-items:center;gap:22px;padding:16px 11px;margin:0;list-style:none;animation:marq 38s linear infinite;white-space:nowrap}
+.marquee li{font-weight:700;font-size:clamp(1rem,2.2vw,1.35rem);letter-spacing:-.01em;color:var(--muted)}
+.marquee li:hover{color:var(--accent)}
+.marquee .sep{color:var(--accent);font-size:.8rem}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-100%)}}
+
+.cursor-glow{position:fixed;z-index:0;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%);transform:translate3d(var(--cx,-999px),var(--cy,-999px),0)}
+body.has-cursor .cursor-glow{opacity:1}
+
+/* scroll-linked timeline fill + active item */
+.timeline.stagger{background-size:2px calc(var(--tl,0) * 100%)!important;transition:none}
+.timeline>li.active::before{background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent),0 0 18px var(--accent)}
+.timeline>li .when{transition:color .3s}
+.timeline>li.active .when{color:var(--accent)}
+
+.btn{will-change:transform}
+.stats dt{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+  h1 .line-in,.hero-text>*{animation:none!important;opacity:1!important;transform:none!important}
+  .marquee .track{animation:none}.caret{animation:none}
+}
+@media (min-width:1000px){.timeline{max-width:740px}#about .prose{max-width:620px}}
+#contact .contact{background:color-mix(in srgb,var(--bg) 30%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#contact .contact .sub{text-shadow:0 1px 10px var(--bg)}

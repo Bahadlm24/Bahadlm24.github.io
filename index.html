@@ -16,6 +16,10 @@
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="hero-glow" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -39,8 +43,6 @@
 
 <main id="main">
   <section class="hero" id="top">
-    <canvas id="bg3d" aria-hidden="true"></canvas>
-    <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-text reveal">
         <div class="who">
@@ -48,16 +50,17 @@
           <p class="status"><span class="dot"></span><span data-i18n="hero.status">Sinpaş YTS · İstanbul</span></p>
         </div>
         <p class="eyebrow mono">C# · .NET · Dynamics CRM · SQL Server · Web API</p>
-        <h1><span data-i18n="hero.hi">Merhaba, ben</span><br><span class="grad">Bahadır Perveli</span></h1>
+        <h1><span class="line"><span class="line-in" data-i18n="hero.hi">Merhaba, ben</span></span><span class="line"><span class="line-in grad">Bahadır Perveli</span></span></h1>
+        <p class="roles mono" aria-live="polite"><span class="prompt">&gt;</span> <span id="role">CRM Developer</span><span class="caret" aria-hidden="true"></span></p>
         <p class="lead" data-i18n="hero.lead">Kurumsal CRM projelerinde uçtan uca çözüm üreten bir yazılım geliştiriciyim. Şu anda Sinpaş Yapı Tasarruf Sandığı'nda Microsoft Dynamics CRM, .NET Web API, SQL Server ve SSRS ile çalışıyorum; boş zamanlarımda açık kaynak CRM ve satış araçları geliştiriyorum.</p>
         <div class="cta">
           <a class="btn primary" href="#projects" data-i18n="hero.cta1">Projelerimi incele</a>
           <a class="btn ghost" href="#contact" data-i18n="hero.cta2">İletişime geç</a>
         </div>
         <dl class="stats glass">
-          <div><dt id="yearsStat">6+</dt><dd data-i18n="stat.years">yıl deneyim</dd></div>
-          <div><dt>6</dt><dd data-i18n="stat.companies">şirket</dd></div>
-          <div><dt>7+</dt><dd data-i18n="stat.projects">kurumsal CRM projesi</dd></div>
+          <div><dt id="yearsStat" data-count="7" data-suffix="+">7+</dt><dd data-i18n="stat.years">yıl deneyim</dd></div>
+          <div><dt data-count="6">6</dt><dd data-i18n="stat.companies">şirket</dd></div>
+          <div><dt data-count="7" data-suffix="+">7+</dt><dd data-i18n="stat.projects">kurumsal CRM projesi</dd></div>
         </dl>
         <ul class="social">
           <li><a href="https://github.com/Bahadlm24" target="_blank" rel="noopener">GitHub ↗</a></li>
@@ -69,9 +72,15 @@
     <a class="scroll-hint" href="#about" aria-label="Scroll"><span></span></a>
   </section>
 
+  <div class="marquee" aria-label="Tech stack">
+    <ul class="track"><li>C#</li><li class="sep" aria-hidden="true">✦</li><li>.NET</li><li class="sep" aria-hidden="true">✦</li><li>Dynamics 365</li><li class="sep" aria-hidden="true">✦</li><li>SQL Server</li><li class="sep" aria-hidden="true">✦</li><li>SSRS</li><li class="sep" aria-hidden="true">✦</li><li>Web API</li><li class="sep" aria-hidden="true">✦</li><li>RabbitMQ</li><li class="sep" aria-hidden="true">✦</li><li>REST / SOAP</li><li class="sep" aria-hidden="true">✦</li><li>JavaScript</li><li class="sep" aria-hidden="true">✦</li><li>TypeScript</li><li class="sep" aria-hidden="true">✦</li><li>Vue</li><li class="sep" aria-hidden="true">✦</li><li>React</li><li class="sep" aria-hidden="true">✦</li><li>Node.js</li><li class="sep" aria-hidden="true">✦</li><li>Azure</li><li class="sep" aria-hidden="true">✦</li><li>CI/CD</li><li class="sep" aria-hidden="true">✦</li><li>Git</li><li class="sep" aria-hidden="true">✦</li></ul>
+    <ul class="track" aria-hidden="true"><li>C#</li><li class="sep" aria-hidden="true">✦</li><li>.NET</li><li class="sep" aria-hidden="true">✦</li><li>Dynamics 365</li><li class="sep" aria-hidden="true">✦</li><li>SQL Server</li><li class="sep" aria-hidden="true">✦</li><li>SSRS</li><li class="sep" aria-hidden="true">✦</li><li>Web API</li><li class="sep" aria-hidden="true">✦</li><li>RabbitMQ</li><li class="sep" aria-hidden="true">✦</li><li>REST / SOAP</li><li class="sep" aria-hidden="true">✦</li><li>JavaScript</li><li class="sep" aria-hidden="true">✦</li><li>TypeScript</li><li class="sep" aria-hidden="true">✦</li><li>Vue</li><li class="sep" aria-hidden="true">✦</li><li>React</li><li class="sep" aria-hidden="true">✦</li><li>Node.js</li><li class="sep" aria-hidden="true">✦</li><li>Azure</li><li class="sep" aria-hidden="true">✦</li><li>CI/CD</li><li class="sep" aria-hidden="true">✦</li><li>Git</li><li class="sep" aria-hidden="true">✦</li></ul>
+  </div>
+
   <section id="about" class="section">
     <div class="reveal wrap two-col">
-      <h2 data-i18n="about.title">Hakkımda</h2>
+      <div class="about-head"><p class="kicker mono reveal-h">01 <span>/ 05</span></p>
+      <h2 class="reveal-h" data-i18n="about.title">Hakkımda</h2></div>
       <div class="prose">
         <p data-i18n="about.p1">2019'dan bu yana yazılım geliştiriyorum. Kurumsal ölçekteki CRM projelerinde iş süreçlerini analiz edip teknik mimariye dönüştürüyor; performanslı, sürdürülebilir ve ölçeklenebilir uygulamalar geliştiriyorum.</p>
         <p data-i18n="about.p2">.NET ile CRM geliştirme, SQL tabanlı raporlama ve veri modelleme, API entegrasyonları ve sistemler arası veri akışı ana uzmanlık alanlarım. Server-client optimizasyonları, servis mimarileri ve entegrasyon katmanları üzerinde çalışarak hem performans hem ölçeklenebilirlik tarafında değer üretmeyi hedefliyorum.</p>
@@ -82,8 +91,9 @@
 
   <section id="experience" class="section alt">
     <div class="wrap">
-      <h2 data-i18n="exp.title">Deneyim</h2>
-      <ol class="reveal timeline">
+      <p class="kicker mono reveal-h">02 <span>/ 05</span></p>
+      <h2 class="reveal-h" data-i18n="exp.title">Deneyim</h2>
+      <ol class="timeline stagger">
         <li>
           <div class="when mono" data-i18n="exp.sinpas.when">Şub 2026 — Günümüz</div>
           <div>
@@ -141,9 +151,10 @@
 
   <section id="projects" class="section">
     <div class="wrap">
-      <h2 data-i18n="proj.title">Öne çıkan projeler</h2>
-      <p class="sub" data-i18n="proj.sub">Kendi geliştirdiğim ürünler ve açık kaynak çalışmalar.</p>
-      <div class="reveal cards">
+      <p class="kicker mono reveal-h">03 <span>/ 05</span></p>
+      <h2 class="reveal-h" data-i18n="proj.title">Öne çıkan projeler</h2>
+      <p class="sub reveal" data-i18n="proj.sub">Kendi geliştirdiğim ürünler ve açık kaynak çalışmalar.</p>
+      <div class="cards stagger">
         <article class="card tilt">
           <div class="card-top"><h3>OpenXrm</h3><span class="badge" data-i18n="proj.wip">Geliştiriliyor</span></div>
           <p data-i18n="proj.openxrm">Dynamics 365 tarzı açık kaynak C# CRM platformu: plugin pipeline, rol tabanlı yetkilendirme, CRM web arayüzü ve Vue ile saha uygulaması.</p>
@@ -184,8 +195,9 @@
 
   <section id="skills" class="section alt">
     <div class="wrap">
-      <h2 data-i18n="skills.title">Yetenekler</h2>
-      <div class="reveal skill-grid">
+      <p class="kicker mono reveal-h">04 <span>/ 05</span></p>
+      <h2 class="reveal-h" data-i18n="skills.title">Yetenekler</h2>
+      <div class="skill-grid stagger">
         <div><h3 data-i18n="skills.backend">Backend</h3><ul class="tags"><li>C#</li><li>.NET / Web API</li><li>ASP.NET</li><li>REST / SOAP</li><li>RabbitMQ</li><li>Node.js</li></ul></div>
         <div><h3 data-i18n="skills.data">Veri</h3><ul class="tags"><li>SQL Server</li><li>SSRS</li><li>SSIS</li><li>PostgreSQL</li><li data-i18n="skills.reporting">Veri modelleme</li></ul></div>
         <div><h3>Frontend</h3><ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>Vue</li><li>React</li><li>HTML / CSS</li><li>Tailwind</li></ul></div>
@@ -194,8 +206,8 @@
         <div><h3 data-i18n="skills.lang">Diller</h3><ul class="tags"><li data-i18n="skills.tr">Türkçe — ana dil</li><li data-i18n="skills.en">İngilizce — B2</li><li data-i18n="skills.de">Almanca — A1</li></ul></div>
       </div>
 
-      <h2 class="mt" data-i18n="edu.title">Eğitim &amp; sertifikalar</h2>
-      <ul class="reveal edu">
+      <h2 class="reveal-h mt" data-i18n="edu.title">Eğitim &amp; sertifikalar</h2>
+      <ul class="edu stagger">
         <li><strong data-i18n="edu.mis">Yönetim Bilişim Sistemleri (Lisans)</strong><span>Anadolu Üniversitesi · 2022 — 2026</span></li>
         <li><strong data-i18n="edu.cp">Bilgisayar Programcılığı (Ön Lisans)</strong><span>Dokuz Eylül Üniversitesi · 2018 — 2022</span></li>
         <li><strong>Microsoft Azure Fundamentals</strong><span>Microsoft Learn · 2023</span></li>
@@ -206,7 +218,8 @@
 
   <section id="contact" class="section">
     <div class="reveal wrap contact">
-      <h2 data-i18n="contact.title">Birlikte çalışalım</h2>
+      <p class="kicker mono reveal-h">05 <span>/ 05</span></p>
+      <h2 class="reveal-h" data-i18n="contact.title">Birlikte çalışalım</h2>
       <p class="sub" data-i18n="contact.sub">CRM, entegrasyon, backend veya ürün geliştirme üzerine konuşmak isterseniz yazın.</p>
       <div class="cta center">
         <a class="btn primary" href="mailto:bahadirperveli01@gmail.com">bahadirperveli01@gmail.com</a>
