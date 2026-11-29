@@ -330,3 +330,21 @@ body.has-cursor .cursor-glow{opacity:1}
 @media (prefers-reduced-motion:reduce){
   .buddy *,.buddy-fig,.buddy-move{animation:none!important}
 }
+
+/* ===== v5: smooth transitions + scroll performance ===== */
+/* soft hop instead of falling from half the screen */
+.buddy-move.hop{animation:b-hop .62s cubic-bezier(.33,0,.4,1)}
+@keyframes b-hop{0%{transform:none}35%{transform:translateY(-34px) scale(.98,1.03)}70%{transform:translateY(0) scale(1.06,.93)}85%{transform:scale(.98,1.02)}100%{transform:none}}
+.buddy-move.drive{animation:b-drive2 .9s cubic-bezier(.22,.8,.3,1)}
+@keyframes b-drive2{0%{transform:translateX(120px);opacity:0}25%{opacity:1}80%{transform:translateX(-4px)}100%{transform:none}}
+.buddy-fig{will-change:transform}
+
+/* frosted-glass blur over a live WebGL canvas forces a re-blur every frame: use solid glass instead */
+:root{--glass:rgba(255,255,255,.86)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass:rgba(20,26,25,.86)}}
+:root[data-theme="dark"]{--glass:rgba(20,26,25,.86)}
+.card,.skill-grid>div,.edu li,.btn.ghost,.status,.stats.glass,.marquee,#contact .contact,.glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.marquee{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+#contact .contact{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card{will-change:auto}

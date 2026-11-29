@@ -75,27 +75,35 @@
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, ms || 3800);
   }
+  // Only one transition at a time; a new one never restarts a running one mid-way.
+  var busyUntil = 0;
   function play(cls, ms) {
+    if (still) return;
+    var now = performance.now();
+    if (now < busyUntil && move.classList.contains(cls)) return;
     move.classList.remove("hop", "drive", "poke"); void move.offsetWidth;
-    if (!still) move.classList.add(cls);
-    return setTimeout(function () { move.classList.remove(cls); }, ms);
+    move.classList.add(cls);
+    busyUntil = now + ms;
+    setTimeout(function () { move.classList.remove(cls); }, ms);
   }
 
-  var current = -1, poseTimer = 0;
-  function setPose(p) { el.setAttribute("data-pose", p); }
+  var current = -1, poseTimer = 0, talkTimer = 0;
+  function setPose(p) { if (el.getAttribute("data-pose") !== p) el.setAttribute("data-pose", p); }
   function enter(i) {
     if (i === current) return;
     var down = i > current, first = current === -1;
     current = i;
-    clearTimeout(poseTimer);
+    clearTimeout(poseTimer); clearTimeout(talkTimer);
     if (first || down || still) {
-      setPose(poses[i]);
-      if (!first) play("hop", 900);
-      setTimeout(function () { talk(SAY[lang()][i]); }, first ? 600 : 650);
+      if (!first) play("hop", 620);
+      // swap the pose at the top of the hop so the change is hidden in the motion
+      poseTimer = setTimeout(function () { setPose(poses[i]); }, first || still ? 0 : 200);
+      talkTimer = setTimeout(function () { talk(SAY[lang()][i]); }, first ? 600 : 520);
     } else {
       setPose("car");
-      play("drive", 1300);
-      poseTimer = setTimeout(function () { setPose(poses[i]); talk(SAY[lang()][i]); }, 1250);
+      play("drive", 900);
+      poseTimer = setTimeout(function () { setPose(poses[i]); }, 900);
+      talkTimer = setTimeout(function () { talk(SAY[lang()][i]); }, 950);
     }
   }
 
@@ -108,10 +116,11 @@
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = ids.length - 1;
     return idx;
   }
-  var ticking = false;
+  // Wait until the reader settles on a section (no flicker while flying past several).
+  var settle = 0;
   window.addEventListener("scroll", function () {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { ticking = false; enter(sectionIndex()); });
+    clearTimeout(settle);
+    settle = setTimeout(function () { enter(sectionIndex()); }, 160);
   }, { passive: true });
   enter(sectionIndex());
 
