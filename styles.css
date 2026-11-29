@@ -348,3 +348,28 @@ body.has-cursor .cursor-glow{opacity:1}
 #contact .contact{background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .card{will-change:auto}
+
+/* ===== v6: mobile menu, tap targets, no-JS fallback ===== */
+.menu-btn{display:none}
+.bars{display:grid;gap:4px;width:16px}
+.bars span{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.menu-btn[aria-expanded="true"] .bars span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .bars span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:859px){
+  .menu-btn{display:grid}
+  .links{display:flex;position:fixed;left:12px;right:12px;top:68px;flex-direction:column;gap:2px;padding:8px;margin:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top center;transition:opacity .2s,transform .25s,visibility 0s .25s}
+  .links.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s}
+  .links a{padding:14px 16px;border-radius:10px;font-size:1rem;color:var(--text)}
+  .links a:active,.links a:hover{background:var(--bg-alt)}
+  /* comfortable tap targets */
+  .social a,.more{display:inline-flex;align-items:center;min-height:44px}
+  .social{gap:6px 20px;flex-wrap:wrap;margin-top:18px}
+  .pill,.icon-btn{height:40px}.icon-btn{width:40px}
+}
+.skip:focus{min-height:44px;display:inline-flex;align-items:center}
+
+/* if JavaScript is off or fails, never hide content */
+.no-js .reveal,.no-js .reveal-h,.no-js .stagger>*,.no-js .hero-text>*,.no-js h1 .line-in{opacity:1!important;transform:none!important;animation:none!important}

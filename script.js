@@ -180,6 +180,24 @@
     });
   }
 
+  // Mobile menu
+  var menuBtn = document.getElementById("menuBtn"), nav = document.getElementById("mainNav");
+  if (menuBtn && nav) {
+    var MENU = { tr: ["Menü", "Menüyü kapat"], en: ["Menu", "Close menu"] };
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", MENU[lang][open ? 1 : 0]);
+    }
+    menuBtn.addEventListener("click", function (e) { e.stopPropagation(); setMenu(!nav.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("click", function (e) { if (nav.classList.contains("open") && !nav.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 860) setMenu(false); });
+    langBtn.addEventListener("click", function () { setMenu(nav.classList.contains("open")); });
+    setMenu(false);
+  }
+
   // Scroll-linked timeline line + active item
   var tl = document.querySelector(".timeline"), tlItems = tl ? tl.querySelectorAll(":scope > li") : [];
   function timeline() {
