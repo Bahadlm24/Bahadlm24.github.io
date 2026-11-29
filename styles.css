@@ -257,3 +257,76 @@ body.has-cursor .cursor-glow{opacity:1}
 @media (min-width:1000px){.timeline{max-width:740px}#about .prose{max-width:620px}}
 #contact .contact{background:color-mix(in srgb,var(--bg) 30%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 #contact .contact .sub{text-shadow:0 1px 10px var(--bg)}
+
+/* ===== Scroll companion character ===== */
+.buddy{position:fixed;right:18px;bottom:14px;z-index:15;width:128px;height:144px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.buddy:focus-visible .buddy-fig{filter:drop-shadow(0 0 6px var(--accent))}
+.buddy-move,.buddy-fig{width:100%;height:100%;transform-origin:50% 100%}
+.buddy svg{overflow:visible;display:block}
+.buddy *{transform-box:fill-box}
+.buddy-fig{animation:b-breathe 3s ease-in-out infinite}
+@keyframes b-breathe{50%{transform:translateY(-2px) scaleY(1.01)}}
+
+.b-shadow{fill:#000;opacity:.18}
+.b-pants{fill:#1e293b}.b-shoe{fill:#0f172a}
+.b-hoodie{fill:#0f766e}.b-sleeve{fill:#0b5f59}
+.b-collar{stroke:#fff;stroke-opacity:.5;stroke-width:2;fill:none}
+.b-logo{font:800 12px Inter,system-ui,sans-serif;fill:#fff;fill-opacity:.88}
+.b-skin{fill:#f1c7a3}.b-hair{fill:#2a1d17}
+.b-white{fill:#fff}.b-pupil{fill:#1f2937}
+.b-mouth{stroke:#7c2d12;stroke-width:2;fill:none;stroke-linecap:round}
+.b-blush{fill:#fb7185;opacity:.35}
+.b-mug{fill:#f8fafc}.b-mugband{fill:#6366f1}.b-handle{stroke:#f8fafc;stroke-width:3;fill:none}
+.b-lapbase{fill:#94a3b8}.b-lid{fill:#cbd5e1}.b-lapdot{fill:#0f766e}.b-laplogo{font:800 9px Inter,system-ui,sans-serif;fill:#fff}
+.b-desk{fill:#475569}
+.b-bulb{fill:#fde68a}.b-bulbbase{fill:#94a3b8}.b-rays line{stroke:#fbbf24;stroke-width:3;stroke-linecap:round}
+.b-carbody{fill:#6366f1}.b-light{fill:#fde68a}.b-tyre{fill:#0f172a}.b-rim{fill:#94a3b8}
+.b-steam path{stroke:#94a3b8;stroke-width:2;fill:none;stroke-linecap:round}
+
+.buddy .p{display:none}
+.buddy[data-pose="coffee"] .p-coffee,.buddy[data-pose="laptop"] .p-laptop,.buddy[data-pose="think"] .p-think,.buddy[data-pose="car"] .p-car{display:inline}
+.buddy[data-pose="car"] .b-legs,.buddy[data-pose="car"] .b-shadow{display:none}
+
+.b-eyes{animation:b-blink 4.6s infinite;transform-origin:50% 50%}
+@keyframes b-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.b-armR,.b-armL{transform-origin:50% 4%;transition:transform .4s}
+.buddy[data-pose="wave"] .b-armR{animation:b-wave 1.3s ease-in-out infinite}
+@keyframes b-wave{0%,100%{transform:rotate(-120deg)}50%{transform:rotate(-160deg)}}
+.buddy[data-pose="coffee"] .b-armR{animation:b-sip 4.5s ease-in-out infinite}
+@keyframes b-sip{0%,20%,78%,100%{transform:rotate(0)}35%,62%{transform:rotate(138deg)}}
+.buddy[data-pose="laptop"] .b-armL{animation:b-type .26s ease-in-out infinite alternate;transform:rotate(18deg)}
+.buddy[data-pose="laptop"] .b-armR{animation:b-type2 .22s ease-in-out infinite alternate}
+@keyframes b-type{from{transform:rotate(12deg)}to{transform:rotate(22deg)}}
+@keyframes b-type2{from{transform:rotate(-12deg)}to{transform:rotate(-22deg)}}
+.buddy[data-pose="think"] .b-armR{transform:rotate(150deg)}
+.p-think{animation:b-bulb 1.6s ease-in-out infinite}
+@keyframes b-bulb{50%{opacity:.5}}
+.buddy[data-pose="car"] .b-armR{transform:rotate(-70deg)}
+.buddy[data-pose="car"] .buddy-fig{animation:b-rumble .18s linear infinite alternate}
+@keyframes b-rumble{to{transform:translateY(-1.5px)}}
+.b-wheel{transform-origin:50% 50%}
+.buddy[data-pose="car"] .b-wheel{animation:b-spin .45s linear infinite}
+@keyframes b-spin{to{transform:rotate(-360deg)}}
+.b-st{animation:b-steam 2.4s ease-in-out infinite}.b-st2{animation-delay:1.2s}
+@keyframes b-steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-12px)}}
+
+/* transitions between sections */
+.buddy-move.hop{animation:b-fall .9s cubic-bezier(.4,0,.6,1)}
+@keyframes b-fall{0%{transform:translateY(-55vh);opacity:0}12%{opacity:1}62%{transform:translateY(0)}74%{transform:scale(1.14,.84)}88%{transform:scale(.96,1.05)}100%{transform:none}}
+.buddy-move.drive{animation:b-drive 1.25s cubic-bezier(.2,.8,.3,1)}
+@keyframes b-drive{0%{transform:translateX(240px)}70%{transform:translateX(-8px) rotate(-2deg)}100%{transform:none}}
+.buddy-move.poke{animation:b-poke .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes b-poke{30%{transform:translateY(-26px) rotate(-6deg)}60%{transform:translateY(0) scale(1.08,.9)}100%{transform:none}}
+
+.buddy-bubble{position:absolute;right:58%;bottom:100%;margin-bottom:-6px;width:max-content;max-width:220px;padding:9px 13px;border-radius:14px 14px 4px 14px;
+  background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);font:600 .84rem/1.35 Inter,system-ui,sans-serif;
+  opacity:0;transform:translateY(8px) scale(.9);transform-origin:100% 100%;transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.buddy-bubble.show{opacity:1;transform:none}
+
+@media (max-width:640px){
+  .buddy{width:78px;height:88px;right:8px;bottom:8px}
+  .buddy-bubble{max-width:170px;font-size:.76rem;padding:7px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .buddy *,.buddy-fig,.buddy-move{animation:none!important}
+}
