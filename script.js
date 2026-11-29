@@ -93,4 +93,25 @@
   var y = new Date().getFullYear();
   document.getElementById("year").textContent = y;
   document.getElementById("yearsStat").textContent = (y - 2019) + "+";
+
+  // Scroll reveal
+  var rev = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    rev.forEach(function (el) { io.observe(el); });
+  } else { rev.forEach(function (el) { el.classList.add("in"); }); }
+
+  // 3D tilt + cursor glow on cards (pointer devices only)
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".card.tilt").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--mx", px * 100 + "%"); c.style.setProperty("--my", py * 100 + "%");
+      if (fine && !still) c.style.transform = "perspective(800px) rotateX(" + ((0.5 - py) * 8) + "deg) rotateY(" + ((px - 0.5) * 10) + "deg) translateZ(6px)";
+    });
+    c.addEventListener("pointerleave", function () { c.style.transform = ""; });
+  });
 })();

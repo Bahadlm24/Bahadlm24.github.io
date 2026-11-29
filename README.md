@@ -4,4 +4,4 @@ Personal website of **Bahadır Perveli** — software developer (C#, .NET, Micro
 
 Live: https://bahadlm24.github.io
 
-Static HTML/CSS/JS, Turkish & English, light/dark theme. Hosted free on GitHub Pages.
+Static HTML/CSS/JS with a Three.js 3D hero, Turkish & English, light/dark theme. Hosted free on GitHub Pages.
